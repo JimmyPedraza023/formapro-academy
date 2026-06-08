@@ -42,7 +42,7 @@ export default function Home() {
   return (
     <div className="min-h-screen pb-12 pt-6 px-4 sm:px-6 lg:px-8">
       <main className="max-w-7xl mx-auto space-y-8 relative z-10">
-        
+
         {/* Header Section */}
         <header className="flex flex-col md:flex-row md:items-end justify-between border-b border-white/30 pb-6 mb-8 mt-2">
           <div>
@@ -70,8 +70,8 @@ export default function Home() {
             <div className="mb-8">
               <SearchFilter pagos={pagos} onFilter={setPagosFiltrados} />
             </div>
-            
-            <div className="bg-white/40 backdrop-blur-md rounded-2xl p-6 border border-white/50 shadow-inner">
+
+            <div className="mb-8">
               <PaymentsChart pagos={pagosFiltrados} />
             </div>
           </section>

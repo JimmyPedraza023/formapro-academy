@@ -2,13 +2,34 @@ export default function KPICards({ pagos }) {
     const completados = pagos.filter(p => p.estado === 'completed')
     const reembolsos = pagos.filter(p => p.estado === 'refunded')
 
-    const ingresosTotales = completados.reduce((acc, p) => acc + Number(p.importe), 0)
-    const ticketMedio = completados.length > 0 ? ingresosTotales / completados.length : 0
+    // Agrupa ingresos por moneda
+    const ingresosPorMoneda = completados.reduce((acc, p) => {
+        const moneda = p.moneda || 'COP'
+        if (!acc[moneda]) acc[moneda] = 0
+        acc[moneda] += Number(p.importe)
+        return acc
+    }, {})
 
-    const formatCurrency = (amount) => {
+    // Formatea cada moneda por separado
+    const formatearIngresos = () => {
+        return Object.entries(ingresosPorMoneda).map(([moneda, total]) =>
+            new Intl.NumberFormat('es-CO', {
+                style: 'currency',
+                currency: moneda,
+                maximumFractionDigits: 0
+            }).format(total)
+        ).join(' · ')
+    }
+
+    // Ticket medio solo en COP (moneda principal)
+    const ingresosCOP = ingresosPorMoneda['COP'] || 0
+    const completadosCOP = completados.filter(p => p.moneda === 'COP').length
+    const ticketMedio = completadosCOP > 0 ? ingresosCOP / completadosCOP : 0
+
+    const formatCurrency = (amount, moneda = 'COP') => {
         return new Intl.NumberFormat('es-CO', {
             style: 'currency',
-            currency: 'COP',
+            currency: moneda,
             maximumFractionDigits: 0
         }).format(amount)
     }
@@ -16,7 +37,7 @@ export default function KPICards({ pagos }) {
     const cards = [
         {
             titulo: 'Ingresos Totales',
-            valor: formatCurrency(ingresosTotales),
+            valor: formatearIngresos() || '$0',
             descripcion: 'Solo pagos completados',
             icon: (
                 <svg className="w-6 h-6 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -42,8 +63,8 @@ export default function KPICards({ pagos }) {
         },
         {
             titulo: 'Ticket Medio',
-            valor: formatCurrency(ticketMedio),
-            descripcion: 'Promedio por pago',
+            valor: formatCurrency(ticketMedio, 'COP'),
+            descripcion: 'Promedio por pago en COP',
             icon: (
                 <svg className="w-6 h-6 text-indigo-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
@@ -71,8 +92,8 @@ export default function KPICards({ pagos }) {
     return (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {cards.map((card) => (
-                <div 
-                    key={card.titulo} 
+                <div
+                    key={card.titulo}
                     className={`relative overflow-hidden rounded-3xl bg-white/30 backdrop-blur-xl border border-white/60 p-6 transition-all duration-300 hover:-translate-y-1 hover:bg-white/40 ${card.bgGlow}`}
                 >
                     <div className="flex justify-between items-start mb-4">
@@ -85,7 +106,6 @@ export default function KPICards({ pagos }) {
                         <h3 className="text-sm font-semibold text-slate-700 uppercase tracking-wider">{card.titulo}</h3>
                         <p className="text-xs text-slate-500 mt-2 font-medium">{card.descripcion}</p>
                     </div>
-                    {/* Decorative glow top right */}
                     <div className="absolute -top-10 -right-10 w-32 h-32 bg-white/20 rounded-full blur-2xl"></div>
                 </div>
             ))}

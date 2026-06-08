@@ -1,36 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# FormaPro Academy — Dashboard
 
-## Getting Started
+Dashboard web para visualización y seguimiento de pagos de FormaPro Academy. Construido con Next.js y conectado a Supabase en tiempo real.
 
-First, run the development server:
+## Vista general
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+Permite monitorear el estado de los pagos, analizar ingresos por curso y exportar datos, todo desde una interfaz limpia y responsive.
+
+## Funcionalidades
+
+- KPIs en tiempo real: ingresos totales, pagos completados, reembolsos y ticket medio
+- Formateo dinámico de moneda (COP, USD, EUR) sin valores hardcodeados
+- Gráfico de barras de ingresos por curso y pie chart de distribución por estado
+- Búsqueda por nombre o curso en tiempo real
+- Filtro por estado (completados / reembolsados)
+- Exportación de datos a CSV
+
+## Stack
+
+- [Next.js 14](https://nextjs.org/) — framework frontend
+- [Supabase](https://supabase.com/) — base de datos y autenticación
+- [Recharts](https://recharts.org/) — gráficos
+- [Tailwind CSS](https://tailwindcss.com/) — estilos
+- [Vercel](https://vercel.com/) — despliegue
+
+## Seguridad
+
+Las credenciales de Supabase se manejan exclusivamente mediante variables de entorno. La `service_role key` nunca se expone en el cliente — solo se usa la `anon key` con Row Level Security habilitado en Supabase.
+
+## Variables de entorno
+
+Crea un archivo `.env.local` en la raíz del proyecto:
+
+```env
+NEXT_PUBLIC_SUPABASE_URL= 
+NEXT_PUBLIC_SUPABASE_ANON_KEY= 
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Instalación local
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+```bash
+npm install
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Abre [http://localhost:3000](http://localhost:3000) en el navegador.
